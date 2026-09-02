@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submit'])) {
             $content = "First name: $firstName\nLast name: $lastName\nDate of birth: $birthdate\n";
             $content .= "Zodiac sign: $zodiacName\nCurrent date and time: $now\n";
             $content .= "Zodiac info: $zodiacDesc\nDays lived: $daysLived";
-            file_put_contents("About_U.txt", $content);
+            file_put_contents("About_U.txt", $content, LOCK_EX);
         }
     } else {
         $errorMsg = "Please select a valid date.";
